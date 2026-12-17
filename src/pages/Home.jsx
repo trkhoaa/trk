@@ -1,33 +1,41 @@
-import { ArrowRight, Bot, Github, Sparkles } from "lucide-react";
-import { Link } from "react-router-dom";
+import HomeHeader from "../components/shared/HomeHeader.jsx";
+import ScrollReveal from "../components/shared/ScrollReveal.jsx";
 
 export default function Home() {
   return (
-    <div className="container page home-page">
-      <section className="hero">
-        <div className="hero-copy">
-          <div className="eyebrow"><Sparkles size={15} /> DIGITAL CREATIONS</div>
-          <h1>Building things<br /><span>with a little</span> creativity.</h1>
-          <p className="hero-description">Chào mừng đến với Trkhoaa — nơi mình giới thiệu những Discord bot và sản phẩm được tạo nên từ đam mê lập trình.</p>
-          <div className="hero-actions">
-            <Link className="button button-primary" to="/bots">Khám phá bots <ArrowRight size={17} /></Link>
-            <a className="button button-ghost" href="https://github.com/trkhoaa" target="_blank" rel="noreferrer"><Github size={17} /> GitHub</a>
+    <div className="home-page">
+      <HomeHeader />
+
+      <main className="home-main container">
+        <section className="home-hero" aria-labelledby="home-title">
+          <div className="home-hero-copy">
+            <p className="home-eyebrow">PERSONAL DIGITAL SPACE</p>
+            <ScrollReveal
+              as="h1"
+              text="Ideas, made real."
+              className="home-hero-title"
+            />
+            <ScrollReveal
+              text="Một không gian nhỏ dành cho những ý tưởng và sản phẩm được tạo nên bằng code."
+              className="home-hero-description"
+            />
           </div>
-        </div>
-        <div className="hero-art" aria-hidden="true">
-          <div className="orbit orbit-one" />
-          <div className="orbit orbit-two" />
-          <div className="hero-orb"><Bot size={76} strokeWidth={1.25} /></div>
-          <span className="float-chip chip-top">Discord bots</span>
-          <span className="float-chip chip-bottom">Made with code</span>
-        </div>
-      </section>
-      <section className="intro-section">
-        <div className="section-kicker">THE COLLECTION</div>
-        <h2>Những sản phẩm đang được<br />xây dựng và phát triển.</h2>
-        <p>Khám phá các bot, tìm hiểu tính năng và truy cập mã nguồn của từng dự án.</p>
-        <Link className="text-link" to="/bots">Xem tất cả bots <ArrowRight size={16} /></Link>
-      </section>
+        </section>
+
+        <section className="home-story" aria-label="Giới thiệu">
+          <div className="home-story-inner">
+            <p className="home-story-kicker">A WORK IN PROGRESS</p>
+            <ScrollReveal
+              text="Mỗi sản phẩm đều bắt đầu từ một ý tưởng."
+              className="home-statement"
+            />
+            <ScrollReveal
+              text="Và dần thành hình qua từng dòng code."
+              className="home-substatement"
+            />
+          </div>
+        </section>
+      </main>
     </div>
   );
 }
