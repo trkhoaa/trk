@@ -22,7 +22,6 @@ export default function Navbar() {
     visible: false
   });
 
-  // Ignore the previous route's title immediately when the pathname changes.
   const showPageTitle =
     titleState.pathname === location.pathname && titleState.visible;
 
@@ -52,7 +51,10 @@ export default function Navbar() {
             to="/"
             aria-label="Về trang chủ Trkhoaa"
           >
-            <span className="site-brand-display" aria-live="polite">
+            <span className="site-brand-frame" aria-live="polite">
+              <span className="site-brand-measure" aria-hidden="true">
+                Trkhoaa
+              </span>
               <span
                 key={location.pathname}
                 className={"site-brand-cascade" + (showPageTitle ? " is-faded" : "")}
