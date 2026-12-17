@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 import { Bot, ExternalLink, Home, MessageCircle, X } from "lucide-react";
 
@@ -11,6 +11,7 @@ function menuLinkClass({ isActive }) {
 export default function MenuIconButton() {
   const [isOpen, setIsOpen] = useState(false);
   const location = useLocation();
+  const previousPathRef = useRef(location.pathname);
 
   useEffect(() => {
     if (!isOpen) return undefined;
@@ -31,8 +32,24 @@ export default function MenuIconButton() {
   }, [isOpen]);
 
   useEffect(() => {
-    setIsOpen(false);
+    if (previousPathRef.current === location.pathname) return undefined;
+
+    previousPathRef.current = location.pathname;
+
+    // Let the newly selected page render before the drawer starts closing.
+    const closeTimeoutId = window.setTimeout(() => {
+      setIsOpen(false);
+    }, 180);
+
+    return () => window.clearTimeout(closeTimeoutId);
   }, [location.pathname]);
+
+  const handleInternalNavigation = (event) => {
+    // Selecting the page that is already open should still dismiss the drawer.
+    if (event.currentTarget.getAttribute("href") === location.pathname) {
+      window.setTimeout(() => setIsOpen(false), 180);
+    }
+  };
 
   return (
     <>
@@ -54,7 +71,9 @@ export default function MenuIconButton() {
       <div
         className={"menu-backdrop" + (isOpen ? " is-open" : "")}
         aria-hidden={!isOpen}
-        onClick={() => setIsOpen(false)}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) setIsOpen(false);
+        }}
       >
         <aside
           id="site-menu-panel"
@@ -65,7 +84,7 @@ export default function MenuIconButton() {
           onClick={(event) => event.stopPropagation()}
         >
           <div className="menu-panel-header">
-            <span className="menu-panel-brand">Trkhoaa<span>.</span></span>
+            <span className="menu-panel-brand">Trkhoaa</span>
             <button
               className="menu-close-button"
               type="button"
@@ -77,12 +96,12 @@ export default function MenuIconButton() {
           </div>
 
           <nav className="menu-links" aria-label="Điều hướng chính">
-            <NavLink to="/" end className={menuLinkClass} onClick={() => setIsOpen(false)}>
+            <NavLink to="/" end className={menuLinkClass} onClick={handleInternalNavigation}>
               <span className="menu-link-icon"><Home size={19} strokeWidth={1.9} /></span>
               <span>Home</span>
             </NavLink>
 
-            <NavLink to="/bots" className={menuLinkClass} onClick={() => setIsOpen(false)}>
+            <NavLink to="/bots" className={menuLinkClass} onClick={handleInternalNavigation}>
               <span className="menu-link-icon"><Bot size={19} strokeWidth={1.9} /></span>
               <span>Bot</span>
             </NavLink>
