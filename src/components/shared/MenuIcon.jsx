@@ -1,15 +1,91 @@
-import { Menu } from "lucide-react";
+import { useEffect, useState } from "react";
+import { NavLink, useLocation } from "react-router-dom";
+import { Bot, ExternalLink, Home, MessageCircle, X } from "lucide-react";
+
+const discordUrl = "https://discord.com/app";
+
+function menuLinkClass({ isActive }) {
+  return isActive ? "menu-link is-active" : "menu-link";
+}
 
 export default function MenuIconButton() {
+  const [isOpen, setIsOpen] = useState(false);
+  const location = useLocation();
+
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") setIsOpen(false);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isOpen]);
+
+  useEffect(() => {
+    setIsOpen(false);
+  }, [location.pathname]);
+
   return (
-    <button
-      className="menu-icon-button"
-      type="button"
-      disabled
-      aria-label="Menu — nội dung sẽ được bổ sung"
-      title="Menu — sẽ được bổ sung"
-    >
-      <Menu size={22} strokeWidth={1.8} aria-hidden="true" />
-    </button>
+    <>
+      <button
+        className={"menu-icon-button" + (isOpen ? " is-open" : "")}
+        type="button"
+        aria-label={isOpen ? "Đóng menu" : "Mở menu"}
+        aria-expanded={isOpen}
+        aria-controls="site-menu-panel"
+        onClick={() => setIsOpen((current) => !current)}
+      >
+        <span className="menu-icon-lines" aria-hidden="true">
+          <span /><span /><span />
+        </span>
+      </button>
+
+      <div
+        className={"menu-backdrop" + (isOpen ? " is-open" : "")}
+        aria-hidden={!isOpen}
+        onClick={() => setIsOpen(false)}
+      >
+        <aside
+          id="site-menu-panel"
+          className="menu-panel"
+          role="dialog"
+          aria-modal={isOpen}
+          aria-label="Menu điều hướng"
+          onClick={(event) => event.stopPropagation()}
+        >
+          <div className="menu-panel-header">
+            <span className="menu-panel-label">MENU</span>
+            <button className="menu-close-button" type="button" aria-label="Đóng menu" onClick={() => setIsOpen(false)}>
+              <X size={21} strokeWidth={1.9} aria-hidden="true" />
+            </button>
+          </div>
+
+          <nav className="menu-links" aria-label="Điều hướng chính">
+            <NavLink to="/" end className={menuLinkClass} onClick={() => setIsOpen(false)}>
+              <span className="menu-link-icon"><Home size={19} strokeWidth={1.9} /></span>
+              <span>Home</span>
+            </NavLink>
+            <NavLink to="/bots" className={menuLinkClass} onClick={() => setIsOpen(false)}>
+              <span className="menu-link-icon"><Bot size={19} strokeWidth={1.9} /></span>
+              <span>Bot</span>
+            </NavLink>
+            <a className="menu-link" href={discordUrl} target="_blank" rel="noreferrer" onClick={() => setIsOpen(false)}>
+              <span className="menu-link-icon"><MessageCircle size={19} strokeWidth={1.9} /></span>
+              <span>Discord</span>
+              <ExternalLink className="menu-external-icon" size={15} aria-hidden="true" />
+            </a>
+          </nav>
+
+          <p className="menu-panel-caption">A little space for ideas and creations.</p>
+        </aside>
+      </div>
+    </>
   );
 }

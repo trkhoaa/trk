@@ -1,0 +1,63 @@
+/* Desktop layer is intentionally separate from the mobile-first styles. */
+@media (min-width: 761px) {
+  .container {
+    width: min(1160px, calc(100% - 64px));
+    max-width: none;
+  }
+
+  .site-header-inner { min-height: 88px; }
+  .site-brand { font-size: 1.52rem; }
+
+  .home-hero {
+    min-height: calc(100svh - 88px);
+    padding-block: 60px 112px;
+  }
+
+  .home-hero-copy { max-width: 990px; margin-top: -18px; }
+
+  .home-eyebrow,
+  .home-story-kicker {
+    margin-bottom: 27px;
+    font-size: 0.72rem;
+    letter-spacing: 0.19em;
+  }
+
+  .home-hero-title {
+    max-width: 960px;
+    font-size: clamp(4rem, 11.5vw, 8.6rem);
+    letter-spacing: -0.085em;
+  }
+
+  .home-hero-description {
+    max-width: 570px;
+    margin-top: 34px;
+    font-size: clamp(1rem, 1.7vw, 1.2rem);
+  }
+
+  .home-story { min-height: 82svh; padding-block: 110px; }
+  .home-story-inner { max-width: 880px; }
+  .home-statement { font-size: clamp(2.8rem, 6.5vw, 5.1rem); }
+
+  .home-substatement {
+    max-width: 650px;
+    margin-top: 26px;
+    font-size: clamp(1rem, 1.8vw, 1.22rem);
+  }
+
+  .page { padding-block: 76px 112px; }
+
+  .simple-page h1,
+  .document-page h1 { font-size: clamp(3.4rem, 6vw, 5rem); }
+
+  .menu-panel { width: 380px; padding: 22px; }
+
+  .footer-inner {
+    min-height: 112px;
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 24px;
+    text-align: left;
+  }
+
+  .footer-links { justify-content: flex-start; font-size: 0.88rem; }
+}

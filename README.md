@@ -8,7 +8,8 @@ Personal website introducing Trkhoaa's projects and digital creations.
 - Vite
 - React Router
 - Lucide React
-- CSS design system with automatic device Light/Dark theme
+- Mobile-first CSS with a separate desktop responsive layer
+- Automatic Light/Dark theme based on the visitor's device
 
 ## Development
 
@@ -26,16 +27,28 @@ npm run preview
 
 ## Architecture
 
-Reusable interface components are grouped in `src/components/shared/`:
+Reusable interface elements are grouped in `src/components/shared/`:
 
-- `MenuIcon.jsx`: shared menu icon button
-- `TypewriterText.jsx`: reusable typing animation
-- `HomeHeader.jsx`: home header composed from shared components
-- `ScrollReveal.jsx`: reusable word-by-word scroll reveal
-- `Navbar.jsx` and `Footer.jsx`: shared layout elements for inner pages
+- `MenuIcon.jsx`: animated menu trigger and shared navigation drawer
+- `LetterCascade.jsx`: cascading letter entrance animation for the Trkhoaa wordmark
+- `ScrollReveal.jsx`: one-way, word-by-word reveal; revealed words remain visible when scrolling upward
+- `Navbar.jsx` and `Footer.jsx`: shared site header and footer used by every route
 
-The home page has its own layout and intentionally does not render the inner-page navigation or footer. Other routes use `src/layouts/MainLayout.jsx`.
+All routes use `src/layouts/MainLayout.jsx`. Page components are grouped in their own folders under `src/pages/`, including `about/`, `privacy/`, and `terms/`.
 
-The Light/Dark theme follows the visitor's device preference. The scroll effects respect the reduced-motion accessibility setting.
+Responsive styles are deliberately split:
+
+- `src/styles/responsive/mobile.css`: mobile-first layout
+- `src/styles/responsive/desktop.css`: desktop overrides, ready to expand later
+
+The Light/Dark theme follows the visitor's device preference. Motion effects respect the reduced-motion accessibility setting.
+
+## Routes
+
+- `/`
+- `/bots`
+- `/about`
+- `/privacy-policy`
+- `/terms-of-service`
 
 The project is configured for Vercel SPA routing through `vercel.json`.

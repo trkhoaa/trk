@@ -9,37 +9,36 @@ export default function ScrollReveal({ text, as: Tag = "p", className = "", id }
     const element = elementRef.current;
     if (!element) return undefined;
 
+    const words = Array.from(element.querySelectorAll(".scroll-reveal-word"));
     const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
-    if (reducedMotion) return undefined;
 
-    const words = element.querySelectorAll(".scroll-reveal-word");
+    if (reducedMotion) {
+      words.forEach((word) => word.classList.add("is-revealed"));
+      return undefined;
+    }
+
     let frameId = 0;
+    let revealedCount = 0;
 
     const updateProgress = () => {
       if (frameId) return;
 
       frameId = window.requestAnimationFrame(() => {
         frameId = 0;
-
         const rect = element.getBoundingClientRect();
         const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
         const start = viewportHeight * 0.86;
-        const end = viewportHeight * 0.28;
-        const totalDistance = start + rect.height - end;
+        const end = viewportHeight * 0.24;
+        const totalDistance = rect.height + start - end;
         const progress = clamp((start - rect.top) / Math.max(totalDistance, 1));
+        const nextCount = Math.ceil(progress * words.length);
 
-        words.forEach((word, index) => {
-          const wordStart = words.length > 1
-            ? (index / (words.length - 1)) * 0.72
-            : 0;
-          const wordProgress = clamp(
-            (progress - wordStart) / Math.max(1 - wordStart, 0.001)
-          );
+        if (nextCount <= revealedCount) return;
 
-          word.style.setProperty("--word-opacity", String(0.14 + wordProgress * 0.86));
-          word.style.setProperty("--word-y", `${(1 - wordProgress) * 12}px`);
-          word.style.setProperty("--word-blur", `${(1 - wordProgress) * 2}px`);
-        });
+        for (let index = revealedCount; index < nextCount; index += 1) {
+          words[index]?.classList.add("is-revealed");
+        }
+        revealedCount = Math.min(nextCount, words.length);
       });
     };
 
@@ -57,15 +56,9 @@ export default function ScrollReveal({ text, as: Tag = "p", className = "", id }
   const textParts = text.split(/(\s+)/);
 
   return (
-    <Tag
-      id={id}
-      ref={elementRef}
-      className={`scroll-reveal ${className}`.trim()}
-      aria-label={text}
-    >
+    <Tag id={id} ref={elementRef} className={"scroll-reveal " + className} aria-label={text}>
       {textParts.map((part, index) => {
         if (/^\s+$/.test(part)) return part;
-
         return (
           <span className="scroll-reveal-word" key={index} aria-hidden="true">
             {part}
