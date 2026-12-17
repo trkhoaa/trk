@@ -1,37 +1,26 @@
-import { createContext, useContext, useEffect, useState } from "react";
-
-const ThemeContext = createContext(null);
-
-function getInitialTheme() {
-  if (typeof window === "undefined") return "light";
-  const saved = localStorage.getItem("trkhoaa-theme");
-  if (saved === "light" || saved === "dark") return saved;
-  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-}
+import { useEffect } from "react";
 
 export function ThemeProvider({ children }) {
-  const [theme, setTheme] = useState(getInitialTheme);
-
   useEffect(() => {
-    document.documentElement.dataset.theme = theme;
-    localStorage.setItem("trkhoaa-theme", theme);
-    document.querySelector('meta[name="theme-color"]')?.setAttribute(
-      "content",
-      theme === "dark" ? "#071827" : "#075985"
-    );
-  }, [theme]);
+    const colorScheme = window.matchMedia("(prefers-color-scheme: dark)");
 
-  const toggleTheme = () => setTheme((current) => current === "light" ? "dark" : "light");
+    const applyTheme = () => {
+      const theme = colorScheme.matches ? "dark" : "light";
 
-  return (
-    <ThemeContext.Provider value={{ theme, toggleTheme }}>
-      {children}
-    </ThemeContext.Provider>
-  );
-}
+      document.documentElement.dataset.theme = theme;
+      document.documentElement.style.colorScheme = theme;
 
-export function useTheme() {
-  const context = useContext(ThemeContext);
-  if (!context) throw new Error("useTheme must be used inside ThemeProvider");
-  return context;
+      document.querySelector('meta[name="theme-color"]')?.setAttribute(
+        "content",
+        theme === "dark" ? "#000000" : "#ffffff"
+      );
+    };
+
+    applyTheme();
+    colorScheme.addEventListener("change", applyTheme);
+
+    return () => colorScheme.removeEventListener("change", applyTheme);
+  }, []);
+
+  return children;
 }
