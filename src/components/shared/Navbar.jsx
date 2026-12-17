@@ -17,19 +17,26 @@ function getPageTitle(pathname) {
 export default function Navbar() {
   const location = useLocation();
   const pageTitle = getPageTitle(location.pathname);
-  const [showPageTitle, setShowPageTitle] = useState(false);
+  const [titleState, setTitleState] = useState({
+    pathname: "",
+    visible: false
+  });
+
+  // Ignore the previous route's title immediately when the pathname changes.
+  const showPageTitle =
+    titleState.pathname === location.pathname && titleState.visible;
 
   useEffect(() => {
-    setShowPageTitle(false);
+    setTitleState({ pathname: location.pathname, visible: false });
 
     const prefersReducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
     if (prefersReducedMotion) {
-      setShowPageTitle(true);
+      setTitleState({ pathname: location.pathname, visible: true });
       return undefined;
     }
 
     const timeoutId = window.setTimeout(() => {
-      setShowPageTitle(true);
+      setTitleState({ pathname: location.pathname, visible: true });
     }, LETTER_CASCADE_DURATION);
 
     return () => window.clearTimeout(timeoutId);
@@ -45,10 +52,7 @@ export default function Navbar() {
             to="/"
             aria-label="Về trang chủ Trkhoaa"
           >
-            <span
-              className={"site-brand-display" + (showPageTitle ? " is-title-visible" : "")}
-              aria-live="polite"
-            >
+            <span className="site-brand-display" aria-live="polite">
               <span
                 key={location.pathname}
                 className={"site-brand-cascade" + (showPageTitle ? " is-faded" : "")}
