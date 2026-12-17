@@ -9,7 +9,12 @@
     <script>
       (() => {
         const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-        document.documentElement.dataset.theme = prefersDark ? "dark" : "light";
+        const theme = prefersDark ? "dark" : "light";
+        document.documentElement.dataset.theme = theme;
+        document.querySelector('meta[name="theme-color"]')?.setAttribute(
+          "content",
+          theme === "dark" ? "#000000" : "#ffffff"
+        );
       })();
     </script>
   </head>
