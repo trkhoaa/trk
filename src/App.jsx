@@ -8,13 +8,15 @@ import About from "./pages/About.jsx";
 export default function App() {
   return (
     <Routes>
+      <Route path="/" element={<Home />} />
+
       <Route element={<MainLayout />}>
-        <Route path="/" element={<Home />} />
         <Route path="/bots" element={<Bots />} />
         <Route path="/bots/:slug" element={<BotDetail />} />
         <Route path="/about" element={<About />} />
-        <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
+
+      <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
 }
