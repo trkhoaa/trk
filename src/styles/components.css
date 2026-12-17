@@ -16,6 +16,13 @@
   align-items: center;
 }
 
+.site-page-title {
+  margin-left: 12px;
+  color: var(--text);
+  font: 650 0.98rem/1.2 "Space Grotesk", sans-serif;
+  letter-spacing: -0.025em;
+}
+
 .letter-cascade,
 .letter-cascade-visual {
   display: inline-flex;
