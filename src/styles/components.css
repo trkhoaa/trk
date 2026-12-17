@@ -314,6 +314,7 @@
     opacity 480ms ease,
     filter 480ms ease,
     transform 480ms ease;
+  transition-delay: var(--reveal-delay, 0ms);
 }
 
 .scroll-reveal-word.is-revealed {

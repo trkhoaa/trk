@@ -17,8 +17,8 @@ export default function ScrollReveal({ text, as: Tag = "p", className = "", id }
 
     let frameId = 0;
 
-    // Reveal each word only after it reaches the lower part of the viewport.
-    // The class is never removed, so scrolling upward cannot hide it again.
+    // Reveal words as their own positions reach the lower part of the viewport.
+    // Each word is permanently marked, so scrolling upward never hides it again.
     const revealVisibleWords = () => {
       if (frameId) return;
 
@@ -49,6 +49,7 @@ export default function ScrollReveal({ text, as: Tag = "p", className = "", id }
   }, []);
 
   const textParts = text.split(/(\s+)/);
+  let wordIndex = 0;
 
   return (
     <Tag
@@ -60,8 +61,16 @@ export default function ScrollReveal({ text, as: Tag = "p", className = "", id }
       {textParts.map((part, index) => {
         if (/^\s+$/.test(part)) return part;
 
+        const revealDelay = Math.min(wordIndex * 18, 220);
+        wordIndex += 1;
+
         return (
-          <span className="scroll-reveal-word" key={index} aria-hidden="true">
+          <span
+            className="scroll-reveal-word"
+            key={index}
+            style={{ "--reveal-delay": `${revealDelay}ms` }}
+            aria-hidden="true"
+          >
             {part}
           </span>
         );
