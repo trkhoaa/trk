@@ -124,16 +124,6 @@
     visibility 0s linear 300ms;
 }
 
-.menu-backdrop::before {
-  position: absolute;
-  inset: var(--site-header-height, 72px) 0 0;
-  background: rgba(1, 4, 9, 0.58);
-  content: "";
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
-  pointer-events: none;
-}
-
 .menu-backdrop.is-open {
   opacity: 1;
   visibility: visible;
