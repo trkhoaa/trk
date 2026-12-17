@@ -1,60 +1,75 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
+
+const clamp = (value, min = 0, max = 1) => Math.min(max, Math.max(min, value));
 
 export default function ScrollReveal({ text, as: Tag = "p", className = "", id }) {
   const elementRef = useRef(null);
-  const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
     const element = elementRef.current;
-
     if (!element) return undefined;
 
     const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
-    if (reducedMotion || !("IntersectionObserver" in window)) {
-      setIsVisible(true);
-      return undefined;
-    }
+    if (reducedMotion) return undefined;
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.unobserve(element);
-        }
-      },
-      {
-        threshold: 0.12,
-        rootMargin: "0px 0px -8% 0px",
-      }
-    );
+    const words = element.querySelectorAll(".scroll-reveal-word");
+    let frameId = 0;
 
-    observer.observe(element);
-    return () => observer.disconnect();
+    const updateProgress = () => {
+      if (frameId) return;
+
+      frameId = window.requestAnimationFrame(() => {
+        frameId = 0;
+
+        const rect = element.getBoundingClientRect();
+        const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
+        const start = viewportHeight * 0.86;
+        const end = viewportHeight * 0.28;
+        const totalDistance = start + rect.height - end;
+        const progress = clamp((start - rect.top) / Math.max(totalDistance, 1));
+
+        words.forEach((word, index) => {
+          const wordStart = words.length > 1
+            ? (index / (words.length - 1)) * 0.72
+            : 0;
+          const wordProgress = clamp(
+            (progress - wordStart) / Math.max(1 - wordStart, 0.001)
+          );
+
+          word.style.setProperty("--word-opacity", String(0.14 + wordProgress * 0.86));
+          word.style.setProperty("--word-y", `${(1 - wordProgress) * 12}px`);
+          word.style.setProperty("--word-blur", `${(1 - wordProgress) * 2}px`);
+        });
+      });
+    };
+
+    updateProgress();
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    window.addEventListener("resize", updateProgress);
+
+    return () => {
+      window.removeEventListener("scroll", updateProgress);
+      window.removeEventListener("resize", updateProgress);
+      if (frameId) window.cancelAnimationFrame(frameId);
+    };
   }, []);
 
-  let wordIndex = 0;
   const textParts = text.split(/(\s+)/);
+  let wordIndex = 0;
 
   return (
     <Tag
       id={id}
       ref={elementRef}
-      className={`scroll-reveal ${isVisible ? "is-visible" : ""} ${className}`.trim()}
+      className={`scroll-reveal ${className}`.trim()}
       aria-label={text}
     >
       {textParts.map((part, index) => {
         if (/^\s+$/.test(part)) return part;
 
-        const currentWordIndex = wordIndex;
         wordIndex += 1;
-
         return (
-          <span
-            className="scroll-reveal-word"
-            style={{ "--word-index": currentWordIndex }}
-            key={index}
-            aria-hidden="true"
-          >
+          <span className="scroll-reveal-word" key={index} aria-hidden="true">
             {part}
           </span>
         );
