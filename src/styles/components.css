@@ -1,5 +1,6 @@
 /* Shared site header */
 .site-header {
+  --site-header-height: 72px;
   position: sticky;
   top: 0;
   z-index: 40;
@@ -31,14 +32,27 @@
 }
 
 .site-brand-display {
-  display: grid;
-  align-items: center;
+  position: relative;
+  display: inline-block;
+  line-height: 1;
+  vertical-align: middle;
 }
 
 .site-brand-cascade,
 .site-brand-page-title {
-  grid-area: 1 / 1;
   white-space: nowrap;
+}
+
+.site-brand-cascade {
+  display: inline-flex;
+  align-items: center;
+}
+
+.site-brand-page-title {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  display: inline-block;
 }
 
 .site-brand-cascade {
@@ -56,7 +70,7 @@
 .site-brand-page-title {
   opacity: 0;
   visibility: hidden;
-  transform: translateY(2px);
+  transform: translateY(calc(-50% + 2px));
   transition:
     opacity 380ms ease,
     transform 380ms ease,
@@ -66,7 +80,7 @@
 .site-brand-page-title.is-visible {
   opacity: 1;
   visibility: visible;
-  transform: translateY(0);
+  transform: translateY(calc(-50% + 2px));
   transition:
     opacity 380ms ease,
     transform 380ms ease,
@@ -189,7 +203,7 @@
 
 .menu-backdrop::before {
   position: absolute;
-  inset: 72px 0 0;
+  inset: var(--site-header-height, 72px) 0 0;
   background: rgba(1, 4, 9, 0.58);
   content: "";
   backdrop-filter: blur(4px);
@@ -248,10 +262,6 @@
   font: 700 1rem/1 "Space Grotesk", sans-serif;
   letter-spacing: -0.045em;
   opacity: 0.82;
-}
-
-.menu-panel-brand span {
-  color: var(--blue-500);
 }
 
 .menu-close-button {
