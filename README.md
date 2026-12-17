@@ -1,16 +1,37 @@
-## Hi there 👋
+# Trkhoaa
 
-<!--
-**trkhoaa/trkhoaa** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+Official website introducing Trkhoaa's Discord bots.
 
-Here are some ideas to get you started:
+## Tech stack
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+- React
+- Vite
+- React Router
+- Lucide React
+- CSS design system with Light/Dark themes
+
+## Development
+
+```bash
+npm install
+npm run dev
+```
+
+## Production build
+
+```bash
+npm run build
+npm run preview
+```
+
+## Architecture
+
+Shared interface elements live in `src/components` and are assembled once in `src/layouts/MainLayout.jsx`.
+
+- `Navbar.jsx`: shared top navigation
+- `Footer.jsx`: shared footer
+- `ThemeContext.jsx`: global Light/Dark theme
+- `pages/`: route-level pages
+- `data/`: product data
+
+The project is configured for Vercel SPA routing through `vercel.json`.
