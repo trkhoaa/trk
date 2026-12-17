@@ -55,7 +55,6 @@ export default function ScrollReveal({ text, as: Tag = "p", className = "", id }
   }, []);
 
   const textParts = text.split(/(\s+)/);
-  let wordIndex = 0;
 
   return (
     <Tag
@@ -67,7 +66,6 @@ export default function ScrollReveal({ text, as: Tag = "p", className = "", id }
       {textParts.map((part, index) => {
         if (/^\s+$/.test(part)) return part;
 
-        wordIndex += 1;
         return (
           <span className="scroll-reveal-word" key={index} aria-hidden="true">
             {part}
