@@ -49,7 +49,7 @@
   .simple-page h1,
   .document-page h1 { font-size: clamp(3.4rem, 6vw, 5rem); }
 
-  .menu-panel { width: 380px; padding: 22px; }
+  .menu-panel { width: 330px; padding: 22px; }
 
   .footer-inner {
     min-height: 126px;
