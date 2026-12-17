@@ -13,6 +13,7 @@ export default function Home() {
             <ScrollReveal
               as="h1"
               text="Ideas, made real."
+              id="home-title"
               className="home-hero-title"
             />
             <ScrollReveal
