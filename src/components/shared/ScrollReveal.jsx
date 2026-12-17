@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 
-export default function ScrollReveal({ text, as: Tag = "p", className = "" }) {
+export default function ScrollReveal({ text, as: Tag = "p", className = "", id }) {
   const elementRef = useRef(null);
   const [isVisible, setIsVisible] = useState(false);
 
@@ -37,6 +37,7 @@ export default function ScrollReveal({ text, as: Tag = "p", className = "" }) {
 
   return (
     <Tag
+      id={id}
       ref={elementRef}
       className={`scroll-reveal ${isVisible ? "is-visible" : ""} ${className}`.trim()}
       aria-label={text}
