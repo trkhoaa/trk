@@ -1,6 +1,7 @@
 /* Desktop layer is intentionally separate from the mobile-first styles. */
 @media (min-width: 761px) {
   .site-header { --site-header-height: 88px; }
+  .menu-backdrop { --site-header-height: 88px; }
 
   .container {
     width: min(1160px, calc(100% - 64px));
