@@ -12,11 +12,16 @@ function menuLinkClass({ isActive }) {
 
 export default function MenuIconButton() {
   const [isOpen, setIsOpen] = useState(false);
+  const [animateBrand, setAnimateBrand] = useState(false);
+  const hasAnimatedBrandRef = useRef(false);
   const location = useLocation();
   const previousPathRef = useRef(location.pathname);
 
   useEffect(() => {
-    if (!isOpen) return undefined;
+    if (!isOpen) {
+      setAnimateBrand(false);
+      return undefined;
+    }
 
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
@@ -71,7 +76,7 @@ export default function MenuIconButton() {
         onClick={(event) => event.stopPropagation()}
       >
         <div className="menu-panel-header">
-          <span className="menu-panel-brand">{isOpen ? <LetterCascade text="Trkhoaa" /> : "Trkhoaa"}</span>
+          <span className="menu-panel-brand">{animateBrand ? <LetterCascade text="Trkhoaa" /> : "Trkhoaa"}</span>
           <button
             className="menu-close-button"
             type="button"
@@ -121,7 +126,15 @@ export default function MenuIconButton() {
         aria-label={isOpen ? "Đóng menu" : "Mở menu"}
         aria-expanded={isOpen}
         aria-controls="site-menu-panel"
-        onClick={() => setIsOpen((current) => !current)}
+        onClick={() => {
+          setIsOpen((current) => {
+            if (!current && !hasAnimatedBrandRef.current) {
+              hasAnimatedBrandRef.current = true;
+              setAnimateBrand(true);
+            }
+            return !current;
+          });
+        }}
       >
         <span className="menu-icon-lines" aria-hidden="true">
           <span />
