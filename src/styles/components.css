@@ -104,20 +104,6 @@
 .menu-icon-lines span:nth-child(2) { top: 7px; }
 .menu-icon-lines span:nth-child(3) { top: 12px; }
 
-.menu-icon-button.is-open .menu-icon-lines span:nth-child(1) {
-  top: 7px;
-  transform: rotate(45deg);
-}
-
-.menu-icon-button.is-open .menu-icon-lines span:nth-child(2) {
-  opacity: 0;
-  transform: scaleX(0.3);
-}
-
-.menu-icon-button.is-open .menu-icon-lines span:nth-child(3) {
-  top: 7px;
-  transform: rotate(-45deg);
-}
 
 /* GitHub-inspired compact left navigation drawer */
 .menu-backdrop {
