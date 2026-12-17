@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { NavLink, useLocation } from "react-router-dom";
 import { Bot, ExternalLink, Home, MessageCircle, X } from "lucide-react";
+import LetterCascade from "./LetterCascade.jsx";
 
 const discordUrl = "https://discord.com/app";
 
@@ -70,7 +71,7 @@ export default function MenuIconButton() {
         onClick={(event) => event.stopPropagation()}
       >
         <div className="menu-panel-header">
-          <span className="menu-panel-brand">Trkhoaa</span>
+          <span className="menu-panel-brand">{isOpen ? <LetterCascade text="Trkhoaa" /> : "Trkhoaa"}</span>
           <button
             className="menu-close-button"
             type="button"
