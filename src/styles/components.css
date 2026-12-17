@@ -31,31 +31,31 @@
   letter-spacing: -0.065em;
 }
 
-.site-brand-display {
+.site-brand-frame {
   position: relative;
-  display: inline-block;
+  display: inline-grid;
+  grid-template-areas: "brand";
+  align-items: center;
   line-height: 1;
   vertical-align: middle;
 }
 
+.site-brand-measure,
 .site-brand-cascade,
 .site-brand-page-title {
+  grid-area: brand;
+  justify-self: start;
   white-space: nowrap;
+}
+
+.site-brand-measure {
+  visibility: hidden;
+  pointer-events: none;
 }
 
 .site-brand-cascade {
   display: inline-flex;
   align-items: center;
-}
-
-.site-brand-page-title {
-  position: absolute;
-  top: 50%;
-  left: 0;
-  display: inline-block;
-}
-
-.site-brand-cascade {
   opacity: 1;
   visibility: visible;
   transition: opacity 380ms ease, visibility 0s;
@@ -68,9 +68,10 @@
 }
 
 .site-brand-page-title {
+  display: inline-block;
   opacity: 0;
   visibility: hidden;
-  transform: translateY(calc(-50% + 2px));
+  transform: translateY(2px);
   transition:
     opacity 380ms ease,
     transform 380ms ease,
@@ -80,7 +81,7 @@
 .site-brand-page-title.is-visible {
   opacity: 1;
   visibility: visible;
-  transform: translateY(calc(-50% + 2px));
+  transform: translateY(0);
   transition:
     opacity 380ms ease,
     transform 380ms ease,
@@ -185,6 +186,7 @@
 
 /* GitHub-inspired compact left navigation drawer */
 .menu-backdrop {
+  --site-header-height: 72px;
   position: fixed;
   z-index: 100;
   inset: 0;
