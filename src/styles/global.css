@@ -234,20 +234,10 @@ button {
 
 .scroll-reveal-word {
   display: inline-block;
-  opacity: 0.13;
-  filter: blur(2px);
-  transform: translate3d(0, 0.38em, 0);
-  transition:
-    opacity 680ms cubic-bezier(0.2, 0.7, 0.2, 1),
-    transform 720ms cubic-bezier(0.2, 0.7, 0.2, 1),
-    filter 720ms cubic-bezier(0.2, 0.7, 0.2, 1);
-  transition-delay: calc(var(--word-index, 0) * 42ms);
-}
-
-.scroll-reveal.is-visible .scroll-reveal-word {
-  opacity: 1;
-  filter: blur(0);
-  transform: translate3d(0, 0, 0);
+  opacity: var(--word-opacity, 0.14);
+  filter: blur(var(--word-blur, 2px));
+  transform: translate3d(0, var(--word-y, 12px), 0);
+  will-change: opacity, transform, filter;
 }
 
 /* Shared navigation for inner pages */
@@ -495,5 +485,6 @@ button {
     opacity: 1;
     filter: none;
     transform: none;
+    will-change: auto;
   }
 }
