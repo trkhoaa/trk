@@ -14,12 +14,14 @@ export default function MenuIconButton() {
 
   useEffect(() => {
     if (!isOpen) return undefined;
+
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
     const handleKeyDown = (event) => {
       if (event.key === "Escape") setIsOpen(false);
     };
+
     window.addEventListener("keydown", handleKeyDown);
 
     return () => {
@@ -43,7 +45,9 @@ export default function MenuIconButton() {
         onClick={() => setIsOpen((current) => !current)}
       >
         <span className="menu-icon-lines" aria-hidden="true">
-          <span /><span /><span />
+          <span />
+          <span />
+          <span />
         </span>
       </button>
 
@@ -61,9 +65,14 @@ export default function MenuIconButton() {
           onClick={(event) => event.stopPropagation()}
         >
           <div className="menu-panel-header">
-            <span className="menu-panel-label">MENU</span>
-            <button className="menu-close-button" type="button" aria-label="Đóng menu" onClick={() => setIsOpen(false)}>
-              <X size={21} strokeWidth={1.9} aria-hidden="true" />
+            <span className="menu-panel-brand">Trkhoaa<span>.</span></span>
+            <button
+              className="menu-close-button"
+              type="button"
+              aria-label="Đóng menu"
+              onClick={() => setIsOpen(false)}
+            >
+              <X size={20} strokeWidth={1.9} aria-hidden="true" />
             </button>
           </div>
 
@@ -72,14 +81,24 @@ export default function MenuIconButton() {
               <span className="menu-link-icon"><Home size={19} strokeWidth={1.9} /></span>
               <span>Home</span>
             </NavLink>
+
             <NavLink to="/bots" className={menuLinkClass} onClick={() => setIsOpen(false)}>
               <span className="menu-link-icon"><Bot size={19} strokeWidth={1.9} /></span>
               <span>Bot</span>
             </NavLink>
-            <a className="menu-link" href={discordUrl} target="_blank" rel="noreferrer" onClick={() => setIsOpen(false)}>
+
+            <span className="menu-separator" aria-hidden="true" />
+
+            <a
+              className="menu-link"
+              href={discordUrl}
+              target="_blank"
+              rel="noreferrer"
+              onClick={() => setIsOpen(false)}
+            >
               <span className="menu-link-icon"><MessageCircle size={19} strokeWidth={1.9} /></span>
               <span>Discord</span>
-              <ExternalLink className="menu-external-icon" size={15} aria-hidden="true" />
+              <ExternalLink className="menu-external-icon" size={14} aria-hidden="true" />
             </a>
           </nav>
 

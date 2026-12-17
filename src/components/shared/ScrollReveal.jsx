@@ -1,7 +1,5 @@
 import { useEffect, useRef } from "react";
 
-const clamp = (value, min = 0, max = 1) => Math.min(max, Math.max(min, value));
-
 export default function ScrollReveal({ text, as: Tag = "p", className = "", id }) {
   const elementRef = useRef(null);
 
@@ -18,37 +16,34 @@ export default function ScrollReveal({ text, as: Tag = "p", className = "", id }
     }
 
     let frameId = 0;
-    let revealedCount = 0;
 
-    const updateProgress = () => {
+    // Reveal each word only after it reaches the lower part of the viewport.
+    // The class is never removed, so scrolling upward cannot hide it again.
+    const revealVisibleWords = () => {
       if (frameId) return;
 
       frameId = window.requestAnimationFrame(() => {
         frameId = 0;
-        const rect = element.getBoundingClientRect();
-        const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
-        const start = viewportHeight * 0.86;
-        const end = viewportHeight * 0.24;
-        const totalDistance = rect.height + start - end;
-        const progress = clamp((start - rect.top) / Math.max(totalDistance, 1));
-        const nextCount = Math.ceil(progress * words.length);
+        const revealLine = (window.innerHeight || document.documentElement.clientHeight) * 0.9;
 
-        if (nextCount <= revealedCount) return;
+        words.forEach((word) => {
+          if (word.classList.contains("is-revealed")) return;
 
-        for (let index = revealedCount; index < nextCount; index += 1) {
-          words[index]?.classList.add("is-revealed");
-        }
-        revealedCount = Math.min(nextCount, words.length);
+          const rect = word.getBoundingClientRect();
+          if (rect.top <= revealLine) {
+            word.classList.add("is-revealed");
+          }
+        });
       });
     };
 
-    updateProgress();
-    window.addEventListener("scroll", updateProgress, { passive: true });
-    window.addEventListener("resize", updateProgress);
+    revealVisibleWords();
+    window.addEventListener("scroll", revealVisibleWords, { passive: true });
+    window.addEventListener("resize", revealVisibleWords);
 
     return () => {
-      window.removeEventListener("scroll", updateProgress);
-      window.removeEventListener("resize", updateProgress);
+      window.removeEventListener("scroll", revealVisibleWords);
+      window.removeEventListener("resize", revealVisibleWords);
       if (frameId) window.cancelAnimationFrame(frameId);
     };
   }, []);
@@ -56,9 +51,15 @@ export default function ScrollReveal({ text, as: Tag = "p", className = "", id }
   const textParts = text.split(/(\s+)/);
 
   return (
-    <Tag id={id} ref={elementRef} className={"scroll-reveal " + className} aria-label={text}>
+    <Tag
+      id={id}
+      ref={elementRef}
+      className={"scroll-reveal " + className}
+      aria-label={text}
+    >
       {textParts.map((part, index) => {
         if (/^\s+$/.test(part)) return part;
+
         return (
           <span className="scroll-reveal-word" key={index} aria-hidden="true">
             {part}
