@@ -3,9 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#075985" />
-    <meta name="description" content="Trkhoaa — Khám phá các Discord bot được phát triển với sự sáng tạo và đam mê." />
-    <title>Trkhoaa — Discord Bots</title>
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="description" content="Trkhoaa — Một không gian nhỏ dành cho những ý tưởng và sản phẩm được tạo nên bằng code." />
+    <title>Trkhoaa</title>
+    <script>
+      (() => {
+        const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme = prefersDark ? "dark" : "light";
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
