@@ -177,31 +177,38 @@
   display: flex;
   align-items: stretch;
   padding: 0;
-  background: rgba(1, 4, 9, 0.58);
+  /* Keep the header area outside the dimming layer. */
+  background: transparent;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  backdrop-filter: blur(0);
-  -webkit-backdrop-filter: blur(0);
   transition:
     opacity 300ms ease,
-    visibility 0s linear 300ms,
-    backdrop-filter 300ms ease;
+    visibility 0s linear 300ms;
+}
+
+.menu-backdrop::before {
+  position: absolute;
+  inset: 72px 0 0;
+  background: rgba(1, 4, 9, 0.58);
+  content: "";
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  pointer-events: none;
 }
 
 .menu-backdrop.is-open {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
   transition:
     opacity 300ms ease,
-    visibility 0s,
-    backdrop-filter 300ms ease;
+    visibility 0s;
 }
 
 .menu-panel {
+  position: relative;
+  z-index: 1;
   width: min(300px, 78vw);
   height: 100vh;
   height: 100dvh;
